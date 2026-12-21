@@ -17,7 +17,6 @@ int main() {
         if (i == 0) {
             star[i] = arr[i];
         } else {
-            // Handles CPU idle time if next process arrives after previous finishes
             star[i] = (finish[i - 1] > arr[i]) ? finish[i - 1] : arr[i];
         }
         wt[i] = star[i] - arr[i];
