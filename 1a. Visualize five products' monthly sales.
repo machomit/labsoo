@@ -1,0 +1,9 @@
+import matplotlib.pyplot as plt
+
+products = ["Laptop", "Mobile", "Tablet", "Headphones", "Watch"]
+sales = [50, 80, 40, 60, 30]
+plt.bar(products, sales,color="blue",edgecolor="black")
+plt.title("Sales of Five Products")
+plt.xlabel("Products")
+plt.ylabel("Sales")
+plt.show()
