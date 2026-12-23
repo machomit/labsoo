@@ -1,0 +1,23 @@
+import plotly.express as px
+data = {
+"City": ["Bengaluru", "Mumbai", "Delhi",
+
+"Chennai", "Hyderabad"],
+"Latitude": [12.9716, 19.0760, 28.6139,
+
+13.0827, 17.3850],
+
+"Longitude": [77.5946, 72.8777, 77.2090,
+
+80.2707, 78.4867]
+
+}
+fig = px.scatter_geo(
+data,
+lat="Latitude",
+lon="Longitude",
+hover_name="City",
+scope="asia",
+title="Retail Store Locations"
+)
+fig.show()
