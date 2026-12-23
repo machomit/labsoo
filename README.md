@@ -1,6 +1,14 @@
-<p align="center">
-  <img src="mf.jpg" width="100%" />
-</p>
+
+<div align="center">
+
+<img src="money-bg.png" width="100%">
+
+# 📊 Python Data Visualization Playground
+
+**Explore. Visualize. Analyze. Repeat.**
+
+</div>
+
 📊 Python Data Visualization Playground
 
 <p align="center">
