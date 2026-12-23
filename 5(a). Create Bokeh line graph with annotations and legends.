@@ -3,34 +3,38 @@ from bokeh.models import Label
 from bokeh.io import output_file
 
 days = ["Monday", "Tuesday", "Wednesday",
-
-"Thursday", "Friday", "Saturday", "Sunday"]
+        "Thursday", "Friday", "Saturday", "Sunday"]
 
 visitors = [120, 150, 180, 160, 220, 300, 250]
+
 p = figure(
-title="Website Traffic Over a Week",
-x_range=days,
-x_axis_label="Days",
-y_axis_label="Number of Visitors"
+    title="Website Traffic Over a Week",
+    x_range=days,
+    x_axis_label="Days",
+    y_axis_label="Number of Visitors"
 )
+
 p.line(
-days,
-visitors,
-line_width=2,
-legend_label="Visitors"
+    days,
+    visitors,
+    line_width=2,
+    legend_label="Visitors"
 )
+
 p.scatter(
-days,
-visitors,
-size=8,
-marker="circle"
+    days,
+    visitors,
+    size=8,
+    marker="circle"
 )
+
 label = Label(
-x=4,
-y=320,
-text="Highest Traffic → Saturday"
+    x=4,
+    y=320,
+    text="Highest Traffic → Saturday"
 )
 
 p.add_layout(label)
+
 output_file("website_traffic.html")
 show(p)
