@@ -1,106 +1,136 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+
 # Upload the dataset file in Google Colab first
 from google.colab import files
+
 uploaded = files.upload()
 filename = next(iter(uploaded))
+
 if filename.endswith(".csv"):
-df = pd.read_csv(filename)
+    df = pd.read_csv(filename)
 else:
-df = pd.read_excel(filename)
+    df = pd.read_excel(filename)
+
 # Rename the country column if necessary
 if "OdName" in df.columns:
-df = df.rename(columns={"OdName": "Country"})
+    df = df.rename(columns={"OdName": "Country"})
+
 # Select the year columns
 years = [str(year) for year in range(1980, 2014)]
+
 # Ensure year columns are strings
 df.columns = df.columns.map(str)
+
 print(df.head())
 print(df.columns.tolist())
-#Area plot — top 6 immigrant countries (1990–2013)
+
+# Area plot — top 6 immigrant countries (1990–2013)
 years_1990_2013 = [str(y) for y in range(1990, 2014)]
+
 df[years_1990_2013] = df[years_1990_2013].apply(
-pd.to_numeric, errors="coerce"
+    pd.to_numeric, errors="coerce"
 ).fillna(0)
+
 df["Total_1990_2013"] = df[years_1990_2013].sum(axis=1)
+
 top6 = df.nlargest(6, "Total_1990_2013").set_index("Country")
+
 top6[years_1990_2013].T.plot(
-kind="area", stacked=True, figsize=(14, 7), alpha=0.7
+    kind="area", stacked=True, figsize=(14, 7), alpha=0.7
 )
+
 plt.title("Top 6 Immigrant Countries to Canada (1990–2013)")
 plt.xlabel("Year")
 plt.ylabel("Number of Immigrants")
 plt.legend(title="Country", bbox_to_anchor=(1.05, 1))
 plt.tight_layout()
 plt.show()
-#Bar chart — Indian immigrants (1980–2013)
+
+# Bar chart — Indian immigrants (1980–2013)
 india = df.loc[df["Country"] == "India", years]
 india_values = india.iloc[0].astype(int)
+
 plt.figure(figsize=(15, 6))
 plt.bar(years, india_values)
+
 plt.title("Immigrants from India to Canada (1980–2013)")
 plt.xlabel("Year")
 plt.ylabel("Number of Immigrants")
 plt.xticks(rotation=90)
 plt.tight_layout()
 plt.show()
-#Boxplot — India, Philippines, and China
+
+# Boxplot — India, Philippines, and China
 countries = ["India", "Philippines", "China"]
+
 box_data = df[df["Country"].isin(countries)].set_index("Country")[years]
 box_data = box_data.T
+
 plt.figure(figsize=(9, 6))
 sns.boxplot(data=box_data)
+
 plt.title("Immigration to Canada: India, Philippines and China")
 plt.xlabel("Country")
 plt.ylabel("Annual Number of Immigrants")
 plt.tight_layout()
 plt.show()
 
-#Area chart and pie chart — India vs France
+# Area chart and pie chart — India vs France
 selected = df[df["Country"].isin(["India",
-"France"])].set_index("Country")
+                                  "France"])].set_index("Country")
+
 # Area chart
 selected[years].T.plot(
-kind="area", figsize=(12, 6), alpha=0.6
+    kind="area", figsize=(12, 6), alpha=0.6
 )
+
 plt.title("Immigration from India and France (1980–2013)")
 plt.xlabel("Year")
 plt.ylabel("Number of Immigrants")
 plt.tight_layout()
 plt.show()
+
 # Pie chart of cumulative totals
 totals = selected[years].sum(axis=1)
+
 plt.figure(figsize=(7, 7))
 plt.pie(
-totals,
-labels=totals.index,
-autopct="%1.1f%%",
-startangle=90
+    totals,
+    labels=totals.index,
+    autopct="%1.1f%%",
+    startangle=90
 )
+
 plt.title("Total Immigration: India vs France (1980–2013)")
 plt.show()
+
 countries = ["Fiji", "Singapore"]
 comparison = df[df["Country"].isin(countries)]
+
 # Scatter plot
 plt.figure(figsize=(8, 5))
 plt.scatter(
-comparison["Country"],
-comparison["2013"].astype(float),
-color="blue"
+    comparison["Country"],
+    comparison["2013"].astype(float),
+    color="blue"
 )
+
 plt.title("Immigrants from Fiji and Singapore (2013)")
 plt.xlabel("Country")
 plt.ylabel("Number of Immigrants")
 plt.show()
+
 #histogam
 plt.figure(figsize=(8, 5))
 sns.histplot(
-comparison["2013"].astype(float),
-bins=5,
-color="green",
-kde=False
+    comparison["2013"].astype(float),
+    bins=5,
+    color="green",
+    kde=False
 )
+
 plt.title("Distribution of Immigration from Fiji and Singapore (2013)")
 plt.xlabel("Number of Immigrants")
 plt.ylabel("Frequency")
