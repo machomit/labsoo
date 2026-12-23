@@ -12,9 +12,6 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:141E30,100:243B55&height=180&section=header&text=Data%20Visualization&fontSize=40&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Turning%20Data%20Into%20Stories&descAlignY=55&descSize=16" width="100%"/>
 </p>
 
-<p align="center">
-
-<br>
 A collection of Python programs showcasing the power of data visualization.
 </p>
 
