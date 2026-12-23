@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="mf.jpg" width="100%" />
+</p>
 📊 Python Data Visualization Playground
 
 <p align="center">
