@@ -12,7 +12,7 @@ A collection of Python programs showcasing the power of data visualization.
 
 ✨ About This Repository
 
-Welcome to my Python Data Visualization repository!
+Welcome to Python Data Visualization repository!
 
 This project is a collection of programs created to explore different visualization techniques using Python libraries.
 
@@ -59,7 +59,7 @@ Histograms
 Clone this repository:
 
 bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone your_mamma_night_video
 
 
 Install the required libraries:
@@ -84,11 +84,11 @@ This repository is a part of my learning journey in Python and data visualizatio
 Every chart is a small step towards becoming better at coding, analyzing, and creating.
 
 <p align="center">
-⭐ If you find this repository useful, consider giving it a star!
+⭐ If you find this repository useful, consider giving it a fuckin heart!
 <br><br>
-<b>Made with 🐍 Python, ☕ curiosity, and a little creativity.</b>
+<b>Made with 🐍 fuckin Python, ☕ fuckin curiosity, and a fuckin little creativity.</b>
 </p>
 
 <p align="center">
-<i>Keep learning. Keep building. Keep creating. 🚀</i>
+<i>Keep fuckin learning. Keep fuckin building. Keep fuckin creating. 🚀</i>
 </p>
