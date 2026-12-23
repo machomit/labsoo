@@ -62,7 +62,7 @@ Histograms
 Clone this repository:
 
 bash
-git clone your_mamma_night_video
+git clone your_mamma_night_video.mp4
 
 
 Install the required libraries:
