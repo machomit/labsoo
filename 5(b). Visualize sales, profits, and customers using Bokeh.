@@ -1,0 +1,71 @@
+from bokeh.plotting import figure,show
+from bokeh.io import output_file
+months = ["Jan", "Feb", "Mar", "Apr", "May"]
+
+sales = [100, 150, 180, 200, 250]
+profit = [20, 30, 40, 50, 60]
+customers = [50, 70, 90, 110, 130]
+
+# 1. Sales - Line Graph
+output_file("sales.html")
+
+p1 = figure(
+title="Monthly Sales",
+x_range=months,
+x_axis_label="Month",
+y_axis_label="Sales"
+)
+p1.line(
+months,
+sales,
+line_width=2,
+color="blue",
+legend_label="Sales"
+)
+p1.circle(
+months,
+sales,
+size=8,
+color="blue"
+)
+p1.legend.location = "top_left"
+show(p1)
+# 2. Profit - Bar Graph
+
+output_file("profit.html")
+p2 = figure(
+title="Monthly Profit",
+x_range=months,
+x_axis_label="Month",
+y_axis_label="Profit"
+)
+p2.vbar(
+x=months,
+top=profit,
+width=0.5,
+color="green",
+legend_label="Profit"
+)
+p2.legend.location = "top_left"
+show(p2)
+#Scatter Plot
+output_file("customers.html")
+
+p3 = figure(
+title="Monthly Customer Count",
+x_range=months,
+x_axis_label="Month",
+y_axis_label="Customers"
+)
+
+p3.scatter(
+months,
+customers,
+size=12,
+color="red",
+marker="circle",
+legend_label="Customers"
+)
+
+p3.legend.location = "top_left"
+show(p3)
