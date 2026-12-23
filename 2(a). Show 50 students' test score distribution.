@@ -1,0 +1,21 @@
+import matplotlib.pyplot as plt
+
+scores = [
+  45, 56, 67, 78, 89,
+  55, 62, 71, 80, 91,
+  48, 59, 65, 75, 85,
+  52, 63, 72, 82, 94,
+  46, 58, 69, 77, 88,
+  50, 61, 70, 79, 90,
+  43, 57, 66, 74, 86,
+  49, 60, 68, 76, 87,
+  51, 64, 73, 81, 92,
+  47, 54, 71, 83, 95
+]
+
+plt.hist(scores, bins=5)
+
+plt.title("Distribution of Test Scores")
+plt.xlabel("Score")
+plt.ylabel("Number of Students")
+plt.show()
