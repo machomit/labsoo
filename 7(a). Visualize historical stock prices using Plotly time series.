@@ -1,0 +1,25 @@
+import plotly.graph_objects as go
+dates = [
+"2025-01-01",
+"2025-02-01",
+"2025-03-01",
+"2025-04-01",
+"2025-05-01",
+"2025-06-01"
+]
+prices = [100, 110, 105, 120, 130, 125]
+fig = go.Figure()
+fig.add_trace(
+go.Scatter(
+x=dates,
+y=prices,
+mode="lines+markers",
+name="Stock Price"
+)
+)
+fig.update_layout(
+title="Historical Stock Price",
+xaxis_title="Date",
+yaxis_title="Stock Price"
+)
+fig.show()
